@@ -5,72 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Symphony Simrai Welfare Society | Official Website</title>
   <meta name="description" content="Official website of Symphony Simrai Welfare Society (PAN: ADCAS7450E), a registered non-profit welfare society operating Wisdom Valley School in Village Simrai, Madhya Pradesh." />
+
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --navy: #0f2557;
-      --royal: #1a3c87;
-      --gold: #c9972b;
-      --gold-light: #f8efd9;
-      --slate: #1e293b;
-      --muted: #475569;
-      --border: #dce3ee;
-      --bg: #f6f8fc;
+      --obsidian: #121110;
+      --charcoal: #1c1a18;
+      --charcoal-soft: #282522;
+      --ivory: #faf7f2;
+      --sand: #f2ece1;
       --white: #ffffff;
-      --radius: 10px;
-      --shadow: 0 6px 20px rgba(15, 37, 87, 0.08);
+      --gold: #c8922a;
+      --gold-bright: #e3b352;
+      --gold-tint: rgba(200, 146, 42, 0.12);
+      --burgundy: #6e1d2b;
+      --burgundy-tint: rgba(110, 29, 43, 0.08);
+      --ink: #1f1c18;
+      --muted: #5c564d;
+      --border: #e5ddd0;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 16px rgba(18, 17, 16, 0.05);
+      --shadow-md: 0 14px 36px rgba(18, 17, 16, 0.08);
+      --shadow-dark: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      color: var(--slate);
-      background: var(--bg);
-      line-height: 1.65;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--ivory);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--gold-bright));
+      z-index: 1200;
+      transition: width 0.1s linear;
     }
 
     .skip-link {
       position: absolute;
       left: -999px;
-      top: 8px;
+      top: 10px;
       background: var(--gold);
-      color: var(--navy);
-      padding: 8px 14px;
+      color: var(--obsidian);
+      padding: 8px 16px;
       font-weight: 700;
-      z-index: 1000;
-      border-radius: 4px;
+      border-radius: 6px;
+      z-index: 1300;
       text-decoration: none;
     }
     .skip-link:focus { left: 12px; }
 
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Statutory Top Strip */
     .top-bar {
-      background: #091738;
-      color: #dbe6ff;
-      font-size: 0.85rem;
-      padding: 8px 16px;
-      border-bottom: 2px solid var(--gold);
+      background: var(--obsidian);
+      color: #d6cec2;
+      font-size: 0.8rem;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(200, 146, 42, 0.28);
     }
     .top-bar .container {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
     }
-    .top-bar strong { color: #f6d57a; }
+    .top-bar .mono {
+      font-family: var(--font-mono);
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 0 0 rgba(227, 179, 82, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(227, 179, 82, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(227, 179, 82, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(227, 179, 82, 0); }
+    }
 
+    /* Floating Glass Header */
     header {
-      background: var(--white);
       position: sticky;
       top: 0;
-      z-index: 900;
-      box-shadow: 0 2px 10px rgba(15, 37, 87, 0.07);
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s var(--ease);
     }
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    header.scrolled { box-shadow: 0 8px 30px rgba(18, 17, 16, 0.08); }
     .nav-wrap {
       display: flex;
       justify-content: space-between;
@@ -81,288 +143,636 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
       text-decoration: none;
-      color: var(--navy);
+      color: var(--ink);
     }
-    .brand-emblem {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--navy), var(--royal));
-      color: var(--gold);
+    .brand-crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--obsidian), var(--charcoal-soft));
+      border: 1.5px solid var(--gold);
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 1.1rem;
-      border: 2px solid var(--gold);
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(18, 17, 16, 0.16);
     }
-    .brand-text h1 { font-size: 1.05rem; line-height: 1.2; letter-spacing: 0.2px; }
-    .brand-text span { font-size: 0.78rem; color: var(--muted); display: block; }
+    .brand-text h1 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.15;
+      color: var(--obsidian);
+    }
+    .brand-text span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
 
     nav ul {
       list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
       align-items: center;
+      gap: 22px;
     }
     nav a {
       text-decoration: none;
-      color: var(--navy);
+      color: var(--muted);
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s;
+      font-size: 0.88rem;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s;
     }
-    nav a:hover, nav a:focus { color: var(--gold); }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.28s var(--ease);
+    }
+    nav a:hover, nav a.active { color: var(--obsidian); }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
     .btn-nav {
-      background: var(--navy);
-      color: var(--white) !important;
-      padding: 8px 16px;
-      border-radius: 6px;
-      border: 1px solid var(--navy);
+      background: var(--obsidian);
+      color: var(--ivory) !important;
+      padding: 9px 18px !important;
+      border-radius: 999px;
+      border: 1px solid var(--obsidian);
+      transition: transform 0.25s var(--ease), background 0.25s;
     }
-    .btn-nav:hover { background: var(--royal); }
+    .btn-nav::after { display: none; }
+    .btn-nav:hover {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      transform: translateY(-1px);
+    }
 
     .menu-toggle {
       display: none;
-      background: none;
+      background: var(--white);
       border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 1.2rem;
-      color: var(--navy);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      color: var(--obsidian);
       cursor: pointer;
     }
 
+    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
-      color: var(--white);
-      padding: 68px 0 60px;
-      border-bottom: 4px solid var(--gold);
+      position: relative;
+      background: radial-gradient(circle at 82% 20%, rgba(200, 146, 42, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(110, 29, 43, 0.35) 0%, transparent 48%),
+                  linear-gradient(155deg, #121110 0%, #1d1916 55%, #141210 100%);
+      color: var(--ivory);
+      padding: 86px 0 80px;
+      overflow: hidden;
+    }
+    /* Subtle Geometric Background Grid */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(227, 179, 82, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(227, 179, 82, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      pointer-events: none;
     }
     .hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 32px;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 44px;
       align-items: center;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(201, 151, 43, 0.2);
-      border: 1px solid var(--gold);
-      color: #f9df97;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hero h2 { font-size: 2.2rem; line-height: 1.22; margin-bottom: 14px; }
-    .hero p { color: #e2eafc; font-size: 1.03rem; margin-bottom: 24px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 6px;
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(227, 179, 82, 0.12);
+      border: 1px solid rgba(227, 179, 82, 0.42);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #fffdf9;
+    }
+    .hero h2 em {
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+    .hero p {
+      color: #d6cec2;
+      font-size: 1.04rem;
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
       text-decoration: none;
-      font-size: 0.95rem;
       cursor: pointer;
       border: none;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s, background 0.25s;
     }
-    .btn-gold { background: var(--gold); color: #091738; }
-    .btn-gold:hover { background: #ddb048; }
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 1.5px solid #c7d6f7;
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--obsidian);
+      box-shadow: 0 10px 24px rgba(200, 146, 42, 0.28);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(200, 146, 42, 0.4);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
 
-    .hero-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius);
-      padding: 22px;
-      backdrop-filter: blur(4px);
+    /* Premium Metallic Entity Card */
+    .entity-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(227, 179, 82, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-dark);
+      overflow: hidden;
     }
-    .hero-card h3 {
-      color: #f9df97;
-      font-size: 1rem;
-      margin-bottom: 12px;
+    .entity-card::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(227, 179, 82, 0.08) 40deg, transparent 80deg);
+      animation: rotateGlow 14s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotateGlow {
+      to { transform: rotate(360deg); }
+    }
+    .entity-card-inner { position: relative; z-index: 2; }
+    .entity-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .entity-card-head span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .verified-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(227, 179, 82, 0.18);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 179, 82, 0.4);
+    }
+    .entity-list { display: grid; gap: 14px; }
+    .entity-row dt {
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      color: #a89f93;
+      margin-bottom: 2px;
     }
-    .hero-card dl { display: grid; grid-template-columns: 1fr; gap: 10px; font-size: 0.92rem; }
-    .hero-card dt { color: #b9ccf5; font-size: 0.8rem; }
-    .hero-card dd { font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .entity-row dd {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fffdf9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .entity-row dd.mono-val { font-family: var(--font-mono); color: var(--gold-bright); font-size: 1rem; }
 
-    section { padding: 56px 0; }
-    section.alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-head { margin-bottom: 28px; }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--ivory);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .copy-btn:hover { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+    .copy-btn-light {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .copy-btn-light:hover { background: var(--obsidian); color: var(--ivory); border-color: var(--obsidian); }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    section.alt {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head { margin-bottom: 40px; max-width: 720px; }
     .section-head .eyebrow {
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.4px;
     }
-    .section-head h2 { color: var(--navy); font-size: 1.75rem; margin-top: 4px; }
-    .section-head p { color: var(--muted); max-width: 760px; margin-top: 6px; }
+    .section-head .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      color: var(--obsidian);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-top: 10px;
+    }
+    .section-head p { color: var(--muted); margin-top: 10px; font-size: 0.98rem; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
     .card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
     }
-    section.alt .card { background: var(--bg); box-shadow: none; }
-    .card h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 10px; }
-    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
-    .card ul { padding-left: 18px; margin-top: 8px; }
-    .card li { margin-bottom: 6px; }
+    section.alt .card { background: var(--ivory); box-shadow: none; }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(200, 146, 42, 0.5);
+    }
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--gold-tint);
+      border: 1px solid rgba(200, 146, 42, 0.3);
+      color: var(--burgundy);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      color: var(--obsidian);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .card p, .card li { color: var(--muted); font-size: 0.94rem; }
+    .card ul { list-style: none; margin-top: 12px; display: grid; gap: 10px; }
+    .card li {
+      position: relative;
+      padding-left: 20px;
+    }
+    .card li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.65rem;
+      color: var(--gold);
+    }
 
+    /* Pill Tabs */
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--sand);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .tab-btn:hover { color: var(--obsidian); }
+    .tab-btn.active {
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(18, 17, 16, 0.16);
+    }
+    .tab-panel { display: none; animation: fadeIn 0.35s var(--ease); }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tables */
     .table-wrap {
       overflow-x: auto;
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     th, td {
-      padding: 13px 16px;
+      padding: 15px 18px;
       text-align: left;
       border-bottom: 1px solid var(--border);
-      vertical-align: top;
+      vertical-align: middle;
     }
-    th { background: var(--navy); color: var(--white); font-weight: 600; white-space: nowrap; }
+    th {
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
     tr:last-child td { border-bottom: none; }
-    tr:nth-child(even) td { background: #fafcff; }
+    tbody tr { transition: background 0.2s; }
+    tbody tr:hover td { background: var(--ivory); }
+
     .status-tag {
-      display: inline-block;
-      padding: 2px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      background: var(--gold-light);
-      color: #7c5808;
-      border: 1px solid #e7c97a;
+      background: var(--gold-tint);
+      color: #825a0e;
+      border: 1px solid rgba(200, 146, 42, 0.35);
+      white-space: nowrap;
     }
     .status-active {
-      background: #e6eefc;
-      color: var(--navy);
-      border: 1px solid #b6cbf5;
+      background: var(--burgundy-tint);
+      color: var(--burgundy);
+      border: 1px solid rgba(110, 29, 43, 0.28);
     }
-    .doc-link { color: var(--royal); font-weight: 600; text-decoration: underline; }
-
-    .notice {
-      background: var(--gold-light);
-      border-left: 4px solid var(--gold);
-      padding: 16px 18px;
-      border-radius: 6px;
-      margin-top: 18px;
-      font-size: 0.92rem;
-      color: #4a3504;
-    }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .tab-btn {
-      padding: 9px 16px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--navy);
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .tab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    details {
-      background: var(--white);
-      border: 1px solid var(--border);
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--burgundy);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 5px 12px;
       border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 12px;
+      background: var(--burgundy-tint);
+      transition: background 0.2s, color 0.2s;
+    }
+    .doc-link:hover { background: var(--burgundy); color: var(--white); }
+
+    /* Notice Banner */
+    .notice {
+      background: linear-gradient(135deg, var(--sand), #f9f3e6);
+      border: 1px solid rgba(200, 146, 42, 0.4);
+      border-left: 4px solid var(--gold);
+      padding: 20px 22px;
+      border-radius: var(--radius-sm);
+      margin-top: 22px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    /* Accordions */
+    details {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    details[open] {
+      background: var(--white);
+      border-color: rgba(200, 146, 42, 0.55);
+      box-shadow: var(--shadow-sm);
     }
     summary {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--obsidian);
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
-    summary::after { content: "+"; font-size: 1.2rem; color: var(--gold); }
-    details[open] summary::after { content: "−"; }
+    summary::after {
+      content: "+";
+      font-family: var(--font-sans);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--gold);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold-tint);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "−"; background: var(--obsidian); color: var(--gold-bright); }
     details .policy-body {
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.93rem;
     }
     details .policy-body p { margin-bottom: 10px; }
 
-    footer { background: #091738; color: #cbd8f5; padding: 44px 0 24px; font-size: 0.9rem; }
+    /* Bank Copy Rows */
+    .bank-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .bank-item .mono { font-family: var(--font-mono); font-weight: 600; color: var(--obsidian); }
+
+    /* Footer */
+    footer {
+      background: var(--obsidian);
+      color: #bfb6a9;
+      padding: 64px 0 28px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.9rem;
+    }
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 28px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    footer h4 { color: #f9df97; margin-bottom: 12px; font-size: 1rem; }
-    footer ul { list-style: none; }
-    footer li { margin-bottom: 7px; }
-    footer a { color: #dbe6ff; text-decoration: none; }
-    footer a:hover { color: var(--gold); text-decoration: underline; }
+    footer h4 {
+      font-family: var(--font-serif);
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer a { color: #d6cec2; text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--gold-bright); }
     .footer-bottom {
-      padding-top: 18px;
+      padding-top: 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
       font-size: 0.82rem;
-      color: #9bb1df;
+      color: #8c8478;
     }
 
-    @media (max-width: 900px) {
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-dark);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.3s var(--ease);
+      z-index: 1500;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
       .hero-grid, .grid-3, .grid-2, .footer-grid { grid-template-columns: 1fr; }
       .menu-toggle { display: block; }
-      nav { display: none; width: 100%; padding-top: 12px; border-top: 1px solid var(--border); }
+      nav { display: none; width: 100%; padding-top: 14px; border-top: 1px solid var(--border); }
       nav.open { display: block; }
       .nav-wrap { flex-wrap: wrap; }
-      nav ul { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .hero h2 { font-size: 1.75rem; }
+      nav ul { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .hero { padding: 56px 0; }
+      section { padding: 56px 0; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Statutory Identification Strip -->
   <div class="top-bar" role="region" aria-label="Statutory Identification">
     <div class="container">
-      <div><strong data-env="SOCIETY_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</strong> | Registered Non-Profit Welfare Society (India)</div>
-      <div>PAN: <strong data-env="SOCIETY_PAN">ADCAS7450E</strong> &nbsp;|&nbsp; Incorporated: <strong data-env="INCORPORATION_DATE">13/10/2026</strong></div>
+      <div class="top-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <strong data-env="SOCIETY_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</strong> &nbsp;•&nbsp; Registered Non-Profit Welfare Society (India)
+      </div>
+      <div>
+        PAN: <span class="mono" data-env="SOCIETY_PAN">ADCAS7450E</span> &nbsp;|&nbsp; Est. <span class="mono" data-env="INCORPORATION_DATE">13/10/2026</span>
+      </div>
     </div>
   </div>
 
   <!-- Navigation -->
-  <header>
+  <header id="siteHeader">
     <div class="container nav-wrap">
       <a href="#" class="brand" aria-label="Home">
-        <div class="brand-emblem" aria-hidden="true">SS</div>
+        <div class="brand-crest" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3b352" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v6c0 5 3.8 8.8 9 10 5.2-1.2 9-5 9-10V7l-9-5z"/>
+            <path d="M8 11l4-2 4 2-4 2-4-2z"/>
+            <path d="M12 13v4"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <h1 data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</h1>
           <span data-env="SOCIETY_TAGLINE">Education &amp; Community Welfare • Village Simrai, M.P.</span>
@@ -375,11 +785,11 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#school">Our School</a></li>
-          <li><a href="#disclosure">School Disclosure</a></li>
-          <li><a href="#compliance">Compliance &amp; Financials</a></li>
-          <li><a href="#governance">Governing Body</a></li>
+          <li><a href="#disclosure">Disclosure</a></li>
+          <li><a href="#compliance">Compliance</a></li>
+          <li><a href="#governance">Governance</a></li>
           <li><a href="#policies">Policies</a></li>
-          <li><a href="#contact" class="btn-nav">Contact / Support</a></li>
+          <li><a href="#contact" class="btn-nav">Support / Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -389,42 +799,53 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <span class="badge">Non-Profit Educational &amp; Welfare Initiative</span>
-          <h2>Empowering Children Through Accessible, Quality Education in Simrai</h2>
+        <div class="reveal">
+          <span class="eyebrow-pill">Non-Profit Educational &amp; Welfare Society</span>
+          <h2>Building Brighter Futures Through <em>Accessible Education</em> in Simrai</h2>
           <p>
-            <strong data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</strong> is a registered Indian non-profit welfare society dedicated to foundational schooling, rural educational upliftment, and community welfare, operating <strong data-env="SCHOOL_NAME">Wisdom Valley School</strong>.
+            <strong data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</strong> is a registered Indian non-profit dedicated to foundational schooling, rural educational upliftment, and community welfare, operating <strong data-env="SCHOOL_NAME">Wisdom Valley School</strong>.
           </p>
           <div class="hero-actions">
-            <a href="#disclosure" class="btn btn-gold">Mandatory Public Disclosure</a>
-            <a href="#compliance" class="btn btn-outline">Statutory &amp; PAN Details</a>
+            <a href="#disclosure" class="btn btn-gold">
+              Mandatory Public Disclosure
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#compliance" class="btn btn-ghost">Statutory &amp; PAN Records</a>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Verified Entity Summary">
-          <h3>Official Entity Snapshot</h3>
-          <dl>
-            <div>
-              <dt>Registered Name (as per PAN)</dt>
-              <dd data-env="SOCIETY_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</dd>
+        <aside class="entity-card reveal" aria-label="Verified Entity Summary">
+          <div class="entity-card-inner">
+            <div class="entity-card-head">
+              <span>Official Entity Snapshot</span>
+              <span class="verified-chip">✓ PAN Verified</span>
             </div>
-            <div>
-              <dt>Permanent Account Number (PAN)</dt>
-              <dd data-env="SOCIETY_PAN">ADCAS7450E</dd>
-            </div>
-            <div>
-              <dt>Date of Incorporation / Formation</dt>
-              <dd data-env="INCORPORATION_DATE">13/10/2026</dd>
-            </div>
-            <div>
-              <dt>Primary Institution Operated</dt>
-              <dd data-env="SCHOOL_NAME">Wisdom Valley School</dd>
-            </div>
-            <div>
-              <dt>Foreign Contribution (FCRA) Status</dt>
-              <dd data-env="FCRA_STATUS_SHORT">Domestic Indian Funds Only (Not FCRA Registered)</dd>
-            </div>
-          </dl>
+            <dl class="entity-list">
+              <div class="entity-row">
+                <dt>Registered Name (as per Income Tax PAN)</dt>
+                <dd data-env="SOCIETY_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</dd>
+              </div>
+              <div class="entity-row">
+                <dt>Permanent Account Number (PAN)</dt>
+                <dd class="mono-val">
+                  <span id="panValue" data-env="SOCIETY_PAN">ADCAS7450E</span>
+                  <button class="copy-btn" type="button" data-copy-target="panValue">Copy PAN</button>
+                </dd>
+              </div>
+              <div class="entity-row">
+                <dt>Date of Incorporation / Formation</dt>
+                <dd class="mono-val" data-env="INCORPORATION_DATE">13/10/2026</dd>
+              </div>
+              <div class="entity-row">
+                <dt>Primary Institution Operated</dt>
+                <dd data-env="SCHOOL_NAME">Wisdom Valley School</dd>
+              </div>
+              <div class="entity-row">
+                <dt>Foreign Contribution (FCRA) Status</dt>
+                <dd data-env="FCRA_STATUS_SHORT">Domestic Indian Funds Only (Not FCRA Registered)</dd>
+              </div>
+            </dl>
+          </div>
         </aside>
       </div>
     </section>
@@ -432,24 +853,35 @@
     <!-- About -->
     <section id="about">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Who We Are</span>
           <h2>Mission, Vision &amp; Core Objectives</h2>
           <p>
-            Established on <span data-env="INCORPORATION_DATE">13/10/2026</span>, <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> operates on a strictly non-profit basis. All surplus funds are reinvested exclusively into school infrastructure, teacher development, student scholarships, and community welfare programs.
+            Established on <span data-env="INCORPORATION_DATE">13/10/2026</span>, <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> operates on a strictly non-profit basis. Every surplus rupee is reinvested into classrooms, teacher development, scholarships, and community welfare.
           </p>
         </div>
 
         <div class="grid-3">
-          <article class="card">
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
             <h3>Foundational Education</h3>
             <p>Delivering structured English-medium early childhood and primary education in Village Simrai with focus on literacy, numeracy, and holistic child development.</p>
           </article>
-          <article class="card">
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
             <h3>Inclusive Access (RTE Aligned)</h3>
             <p>Ensuring equitable learning opportunities without discrimination on grounds of religion, caste, gender, or economic background, aligned with the Right to Education Act, 2009.</p>
           </article>
-          <article class="card">
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
             <h3>Public Accountability</h3>
             <p>Maintaining full statutory compliance, transparent fee disclosures, audited financial statements, and ethical governance under Indian society and tax laws.</p>
           </article>
@@ -460,15 +892,15 @@
     <!-- School -->
     <section id="school" class="alt">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Educational Institution</span>
           <h2 data-env="SCHOOL_NAME">Wisdom Valley School</h2>
           <p>Managed and operated directly by <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span>.</p>
         </div>
 
         <div class="grid-2">
-          <div class="card">
-            <h3>Academic Programs</h3>
+          <div class="card reveal">
+            <h3>Academic Programs &amp; Environment</h3>
             <ul>
               <li><strong>Pre-Primary Wing:</strong> Playgroup, Nursery, LKG, and UKG with activity-based learning.</li>
               <li><strong>Medium of Instruction:</strong> English Medium with strong Hindi and foundational mathematics support.</li>
@@ -477,14 +909,14 @@
             </ul>
           </div>
 
-          <div class="card">
+          <div class="card reveal">
             <h3>Admissions &amp; Campus Information</h3>
             <ul>
               <li><strong>Location:</strong> <span data-env="SCHOOL_ADDRESS">Village Simrai, Madhya Pradesh</span></li>
               <li><strong>Academic Session:</strong> <span data-env="SCHOOL_SESSION">April to March</span></li>
               <li><strong>School Timings:</strong> <span data-env="SCHOOL_TIMINGS">8:30 AM – 1:30 PM</span></li>
               <li><strong>UDISE+ School Code:</strong> <span data-env="SCHOOL_UDISE_CODE">Pending</span></li>
-              <li><strong>Admissions Helpline:</strong> <span data-env="OFFICIAL_PHONE">Loading...</span></li>
+              <li><strong>Admissions Helpline:</strong> <span data-env="OFFICIAL_PHONE">Pending</span></li>
             </ul>
           </div>
         </div>
@@ -494,92 +926,78 @@
     <!-- Mandatory Public Disclosure -->
     <section id="disclosure">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">School Regulatory Compliance</span>
-          <h2>Mandatory Public Disclosure (School)</h2>
-          <p>
-            Published in accordance with Indian Education Department, RTE Act 2009, and Board Public Disclosure norms.
-          </p>
+          <h2>Mandatory Public Disclosure</h2>
+          <p>Published in accordance with Indian Education Department, RTE Act 2009, and Board Public Disclosure norms.</p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="School Disclosure Categories">
+        <div class="tabs reveal" role="tablist" aria-label="School Disclosure Categories">
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-general">A. General Info</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-docs">B. Documents &amp; Certificates</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-academics">C. Academics &amp; Committees</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-infra">D. Staff &amp; Infrastructure</button>
         </div>
 
-        <!-- Tab A -->
-        <div id="tab-general" class="tab-panel active" role="tabpanel">
+        <div id="tab-general" class="tab-panel active reveal" role="tabpanel">
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>S.No.</th><th>Information</th><th>Details</th></tr>
-              </thead>
+              <thead><tr><th>S.No.</th><th>Information</th><th>Details</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Name of the School</td><td data-env="SCHOOL_NAME">Wisdom Valley School</td></tr>
-                <tr><td>2</td><td>Operating Society / Trust</td><td><span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> (PAN: <span data-env="SOCIETY_PAN">ADCAS7450E</span>)</td></tr>
-                <tr><td>3</td><td>State Recognition / Affiliation No.</td><td data-env="SCHOOL_RECOGNITION_NO">Applied</td></tr>
-                <tr><td>4</td><td>UDISE+ / School Code</td><td data-env="SCHOOL_UDISE_CODE">Pending</td></tr>
-                <tr><td>5</td><td>Complete Address with PIN Code</td><td data-env="SCHOOL_ADDRESS">Village Simrai, Madhya Pradesh</td></tr>
-                <tr><td>6</td><td>Principal / Head Name &amp; Qualification</td><td data-env="PRINCIPAL_NAME">Pending</td></tr>
-                <tr><td>7</td><td>Official School Email ID</td><td data-env="OFFICIAL_EMAIL">Pending</td></tr>
-                <tr><td>8</td><td>Official Contact Number</td><td data-env="OFFICIAL_PHONE">Pending</td></tr>
+                <tr><td>01</td><td>Name of the School</td><td data-env="SCHOOL_NAME">Wisdom Valley School</td></tr>
+                <tr><td>02</td><td>Operating Society / Trust</td><td><span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> (PAN: <span data-env="SOCIETY_PAN">ADCAS7450E</span>)</td></tr>
+                <tr><td>03</td><td>State Recognition / Affiliation No.</td><td data-env="SCHOOL_RECOGNITION_NO">Applied</td></tr>
+                <tr><td>04</td><td>UDISE+ / School Code</td><td data-env="SCHOOL_UDISE_CODE">Pending</td></tr>
+                <tr><td>05</td><td>Complete Address with PIN Code</td><td data-env="SCHOOL_ADDRESS">Village Simrai, Madhya Pradesh</td></tr>
+                <tr><td>06</td><td>Principal / Head Name &amp; Qualification</td><td data-env="PRINCIPAL_NAME">Pending</td></tr>
+                <tr><td>07</td><td>Official School Email ID</td><td data-env="OFFICIAL_EMAIL">Pending</td></tr>
+                <tr><td>08</td><td>Official Contact Number</td><td data-env="OFFICIAL_PHONE">Pending</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Tab B -->
         <div id="tab-docs" class="tab-panel" role="tabpanel">
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>S.No.</th><th>Mandatory Document / Certificate</th><th>Status / Link</th></tr>
-              </thead>
+              <thead><tr><th>S.No.</th><th>Mandatory Document / Certificate</th><th>Document</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Society Registration Certificate &amp; Memorandum of Association (MOA)</td><td><a class="doc-link" data-env-href="DOC_SOCIETY_REG" href="docs/society-registration.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>2</td><td>Recognition Certificate under RTE Act, 2009 (if applicable)</td><td><a class="doc-link" data-env-href="DOC_RTE_RECOGNITION" href="docs/rte-recognition.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>3</td><td>No Objection Certificate (NOC) issued by State Govt. (if applicable)</td><td><a class="doc-link" data-env-href="DOC_STATE_NOC" href="docs/state-noc.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>4</td><td>Valid Building Safety Certificate (NBC Norms)</td><td><a class="doc-link" data-env-href="DOC_BUILDING_SAFETY" href="docs/building-safety.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>5</td><td>Valid Fire Safety Certificate</td><td><a class="doc-link" data-env-href="DOC_FIRE_SAFETY" href="docs/fire-safety.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>6</td><td>Valid Safe Drinking Water &amp; Sanitary Condition Certificate</td><td><a class="doc-link" data-env-href="DOC_WATER_SANITATION" href="docs/water-sanitation.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>01</td><td>Society Registration Certificate &amp; Memorandum of Association (MOA)</td><td><a class="doc-link" data-env-href="DOC_SOCIETY_REG" href="docs/society-registration.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>02</td><td>Recognition Certificate under RTE Act, 2009 (if applicable)</td><td><a class="doc-link" data-env-href="DOC_RTE_RECOGNITION" href="docs/rte-recognition.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>03</td><td>No Objection Certificate (NOC) issued by State Govt. (if applicable)</td><td><a class="doc-link" data-env-href="DOC_STATE_NOC" href="docs/state-noc.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>04</td><td>Valid Building Safety Certificate (NBC Norms)</td><td><a class="doc-link" data-env-href="DOC_BUILDING_SAFETY" href="docs/building-safety.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>05</td><td>Valid Fire Safety Certificate</td><td><a class="doc-link" data-env-href="DOC_FIRE_SAFETY" href="docs/fire-safety.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>06</td><td>Valid Safe Drinking Water &amp; Sanitary Condition Certificate</td><td><a class="doc-link" data-env-href="DOC_WATER_SANITATION" href="docs/water-sanitation.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Tab C -->
         <div id="tab-academics" class="tab-panel" role="tabpanel">
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>S.No.</th><th>Academic / Governance Document</th><th>Status / Link</th></tr>
-              </thead>
+              <thead><tr><th>S.No.</th><th>Academic / Governance Document</th><th>Document</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Fee Structure of the School (Current Session)</td><td><a class="doc-link" data-env-href="DOC_FEE_STRUCTURE" href="docs/fee-structure.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>2</td><td>Annual Academic Calendar</td><td><a class="doc-link" data-env-href="DOC_ACADEMIC_CALENDAR" href="docs/academic-calendar.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>3</td><td>List of School Management Committee (SMC) Members</td><td><a class="doc-link" data-env-href="DOC_SMC_LIST" href="docs/smc-list.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>4</td><td>List of Parents-Teachers Association (PTA) Members</td><td><a class="doc-link" data-env-href="DOC_PTA_LIST" href="docs/pta-list.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
-                <tr><td>5</td><td>Admission Policy &amp; Age Criteria</td><td><a class="doc-link" data-env-href="DOC_ADMISSION_POLICY" href="docs/admission-policy.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>01</td><td>Fee Structure of the School (Current Session)</td><td><a class="doc-link" data-env-href="DOC_FEE_STRUCTURE" href="docs/fee-structure.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>02</td><td>Annual Academic Calendar</td><td><a class="doc-link" data-env-href="DOC_ACADEMIC_CALENDAR" href="docs/academic-calendar.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>03</td><td>List of School Management Committee (SMC) Members</td><td><a class="doc-link" data-env-href="DOC_SMC_LIST" href="docs/smc-list.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>04</td><td>List of Parents-Teachers Association (PTA) Members</td><td><a class="doc-link" data-env-href="DOC_PTA_LIST" href="docs/pta-list.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
+                <tr><td>05</td><td>Admission Policy &amp; Age Criteria</td><td><a class="doc-link" data-env-href="DOC_ADMISSION_POLICY" href="docs/admission-policy.pdf" target="_blank" rel="noopener">View PDF ↗</a></td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Tab D -->
         <div id="tab-infra" class="tab-panel" role="tabpanel">
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>S.No.</th><th>Infrastructure / Staff Metric</th><th>Details</th></tr>
-              </thead>
+              <thead><tr><th>S.No.</th><th>Infrastructure / Staff Metric</th><th>Details</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Total Campus Area (in Sq. Metres)</td><td data-env="CAMPUS_AREA_SQM">Pending</td></tr>
-                <tr><td>2</td><td>Number &amp; Size of Classrooms</td><td data-env="CLASSROOMS_INFO">Pending</td></tr>
-                <tr><td>3</td><td>Drinking Water &amp; Separate Girls / Boys Toilets</td><td>Yes — Separate functional toilets &amp; clean drinking water</td></tr>
-                <tr><td>4</td><td>Teaching Staff (Principal, NTT, PRT)</td><td data-env="TEACHING_STAFF_INFO">Pending</td></tr>
-                <tr><td>5</td><td>First-Aid &amp; Safety Provisions</td><td>Available on campus</td></tr>
+                <tr><td>01</td><td>Total Campus Area (in Sq. Metres)</td><td data-env="CAMPUS_AREA_SQM">Pending</td></tr>
+                <tr><td>02</td><td>Number &amp; Size of Classrooms</td><td data-env="CLASSROOMS_INFO">Pending</td></tr>
+                <tr><td>03</td><td>Drinking Water &amp; Separate Girls / Boys Toilets</td><td>Yes — Separate functional toilets &amp; clean drinking water</td></tr>
+                <tr><td>04</td><td>Teaching Staff (Principal, NTT, PRT)</td><td data-env="TEACHING_STAFF_INFO">Pending</td></tr>
+                <tr><td>05</td><td>First-Aid &amp; Safety Provisions</td><td>Available on campus</td></tr>
               </tbody>
             </table>
           </div>
@@ -590,22 +1008,16 @@
     <!-- Statutory Compliance -->
     <section id="compliance" class="alt">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Government of India Compliance</span>
           <h2>Legal Registration, Tax &amp; Financial Transparency</h2>
-          <p>
-            Public statutory disclosures required for Indian non-profit societies under the Societies Registration Act, Income Tax Act, NITI Aayog NGO Darpan, and Ministry of Home Affairs (FCRA) guidelines.
-          </p>
+          <p>Public statutory disclosures under the Societies Registration Act, Income Tax Act, NITI Aayog NGO Darpan, and MHA (FCRA) guidelines.</p>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap reveal">
           <table>
             <thead>
-              <tr>
-                <th>Statutory Parameter</th>
-                <th>Details / Registration Number</th>
-                <th>Status</th>
-              </tr>
+              <tr><th>Statutory Parameter</th><th>Details / Registration Number</th><th>Status</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -620,12 +1032,12 @@
               </tr>
               <tr>
                 <td><strong>Permanent Account Number (PAN)</strong></td>
-                <td><strong data-env="SOCIETY_PAN">ADCAS7450E</strong> (Issued by Income Tax Dept., Govt. of India)</td>
+                <td><strong style="font-family: var(--font-mono);" data-env="SOCIETY_PAN">ADCAS7450E</strong> (Income Tax Dept., Govt. of India)</td>
                 <td><span class="status-tag status-active">Verified</span></td>
               </tr>
               <tr>
                 <td><strong>Date of Incorporation / Formation</strong></td>
-                <td data-env="INCORPORATION_DATE">13/10/2026</td>
+                <td style="font-family: var(--font-mono);" data-env="INCORPORATION_DATE">13/10/2026</td>
                 <td><span class="status-tag status-active">Verified</span></td>
               </tr>
               <tr>
@@ -662,8 +1074,8 @@
           </table>
         </div>
 
-        <div class="notice">
-          <strong>Financial Audit &amp; Annual Reports (FY 2026–27 onwards):</strong> <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> was incorporated on <strong data-env="INCORPORATION_DATE">13/10/2026</strong>. The Society's first Audited Balance Sheet, Income &amp; Expenditure Statement, Receipt &amp; Payment Account, and Annual Activity Report for Financial Year 2026–27 will be published here upon completion of the statutory audit by a Chartered Accountant.
+        <div class="notice reveal">
+          <strong>Financial Audit &amp; Annual Reports (FY 2026–27 onwards):</strong> <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> was incorporated on <strong data-env="INCORPORATION_DATE">13/10/2026</strong>. The Society's first Audited Balance Sheet, Income &amp; Expenditure Statement, Receipt &amp; Payment Account, and Annual Activity Report for FY 2026–27 will be published here upon completion of the statutory audit by a Chartered Accountant.
         </div>
       </div>
     </section>
@@ -671,25 +1083,21 @@
     <!-- Governing Body -->
     <section id="governance">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Leadership &amp; Accountability</span>
           <h2>Governing Body / Managing Committee</h2>
-          <p>
-            List of office bearers as recorded with the Registrar of Societies. No governing body member receives any profit distribution from the society's funds.
-          </p>
+          <p>Office bearers as recorded with the Registrar of Societies. No governing body member receives any profit distribution from society funds.</p>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap reveal">
           <table>
-            <thead>
-              <tr><th>S.No.</th><th>Name</th><th>Designation</th><th>Role / Responsibility</th></tr>
-            </thead>
+            <thead><tr><th>S.No.</th><th>Name</th><th>Designation</th><th>Role / Responsibility</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td data-env="GOV_1_NAME">Pending</td><td data-env="GOV_1_DESIGNATION">President</td><td data-env="GOV_1_ROLE">Overall Governance</td></tr>
-              <tr><td>2</td><td data-env="GOV_2_NAME">Pending</td><td data-env="GOV_2_DESIGNATION">Secretary</td><td data-env="GOV_2_ROLE">Administration</td></tr>
-              <tr><td>3</td><td data-env="GOV_3_NAME">Pending</td><td data-env="GOV_3_DESIGNATION">Treasurer</td><td data-env="GOV_3_ROLE">Accounts &amp; Audit</td></tr>
-              <tr><td>4</td><td data-env="GOV_4_NAME">Pending</td><td data-env="GOV_4_DESIGNATION">Executive Member</td><td data-env="GOV_4_ROLE">Community Outreach</td></tr>
-              <tr><td>5</td><td data-env="GOV_5_NAME">Pending</td><td data-env="GOV_5_DESIGNATION">Executive Member</td><td data-env="GOV_5_ROLE">Academic Quality</td></tr>
+              <tr><td>01</td><td data-env="GOV_1_NAME">Pending</td><td data-env="GOV_1_DESIGNATION">President</td><td data-env="GOV_1_ROLE">Overall Governance</td></tr>
+              <tr><td>02</td><td data-env="GOV_2_NAME">Pending</td><td data-env="GOV_2_DESIGNATION">Secretary</td><td data-env="GOV_2_ROLE">Administration</td></tr>
+              <tr><td>03</td><td data-env="GOV_3_NAME">Pending</td><td data-env="GOV_3_DESIGNATION">Treasurer</td><td data-env="GOV_3_ROLE">Accounts &amp; Audit</td></tr>
+              <tr><td>04</td><td data-env="GOV_4_NAME">Pending</td><td data-env="GOV_4_DESIGNATION">Executive Member</td><td data-env="GOV_4_ROLE">Community Outreach</td></tr>
+              <tr><td>05</td><td data-env="GOV_5_NAME">Pending</td><td data-env="GOV_5_DESIGNATION">Executive Member</td><td data-env="GOV_5_ROLE">Academic Quality</td></tr>
             </tbody>
           </table>
         </div>
@@ -699,85 +1107,100 @@
     <!-- Policies -->
     <section id="policies" class="alt">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Legal &amp; Safeguarding Policies</span>
           <h2>Privacy, Child Protection, Donation &amp; Grievance Policies</h2>
-          <p>Click any policy below to read the full disclosure compliant with Indian IT Rules and the Digital Personal Data Protection (DPDP) Act, 2023.</p>
+          <p>Compliant with Indian IT Rules, 2021 and the Digital Personal Data Protection (DPDP) Act, 2023.</p>
         </div>
 
-        <details open>
-          <summary>1. Privacy Policy (DPDP Act, 2023 Compliant)</summary>
-          <div class="policy-body">
-            <p><strong>Data Collection &amp; Purpose:</strong> <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> collects personal information (such as parent/student admission details or donor KYC details like Name, Address, Phone, Email, and PAN) strictly for school administration, statutory reporting (such as Income Tax Form 10BD, when applicable), and communication requested by you.</p>
-            <p><strong>Consent &amp; Rights:</strong> Personal data is processed only with your explicit consent or to comply with Indian law. You have the right to request access, correction, or erasure of your personal data (subject to statutory retention requirements) by writing to our Grievance Officer.</p>
-            <p><strong>No Third-Party Sale:</strong> We never sell, rent, or trade donor, parent, or student data to any third party. This static GitHub Pages website does not use invasive third-party advertising trackers or cookies.</p>
-          </div>
-        </details>
+        <div class="reveal">
+          <details open>
+            <summary>1. Privacy Policy (DPDP Act, 2023 Compliant)</summary>
+            <div class="policy-body">
+              <p><strong>Data Collection &amp; Purpose:</strong> <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> collects personal information (such as parent/student admission details or donor KYC details like Name, Address, Phone, Email, and PAN) strictly for school administration, statutory reporting (such as Income Tax Form 10BD, when applicable), and communication requested by you.</p>
+              <p><strong>Consent &amp; Rights:</strong> Personal data is processed only with your explicit consent or to comply with Indian law. You have the right to request access, correction, or erasure of your personal data (subject to statutory retention requirements) by writing to our Grievance Officer.</p>
+              <p><strong>No Third-Party Sale:</strong> We never sell, rent, or trade donor, parent, or student data to any third party. This static website does not use invasive third-party advertising trackers or cookies.</p>
+            </div>
+          </details>
 
-        <details>
-          <summary>2. Child Protection &amp; Photography Consent Policy</summary>
-          <div class="policy-body">
-            <p><span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> maintains a zero-tolerance policy toward child abuse, corporal punishment, or discrimination. Photographs or videos of students are never published online or in promotional material without prior written consent from parents or legal guardians.</p>
-          </div>
-        </details>
+          <details>
+            <summary>2. Child Protection &amp; Photography Consent Policy</summary>
+            <div class="policy-body">
+              <p><span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> maintains a zero-tolerance policy toward child abuse, corporal punishment, or discrimination. Photographs or videos of students are never published online or in promotional material without prior written consent from parents or legal guardians.</p>
+            </div>
+          </details>
 
-        <details>
-          <summary>3. Donation, Tax Exemption &amp; Refund Policy</summary>
-          <div class="policy-body">
-            <p><strong>Domestic Contributions Only:</strong> In compliance with the Foreign Contribution (Regulation) Act (FCRA), the Society currently accepts contributions solely in Indian Rupees (INR) from Indian citizens and domestic entities.</p>
-            <p><strong>Receipts &amp; 80G Eligibility:</strong> Official receipts are issued for all verified contributions. Tax deduction benefits under Section 80G apply strictly upon grant and validity of 80G approval from the Income Tax Department and submission of valid Donor PAN.</p>
-            <p><strong>Refund / Cancellation:</strong> Donations once made are generally non-refundable. However, in case of an erroneous duplicate transaction or technical error, donors may write to our official email within <strong>7 working days</strong> with transaction proof for review and refund within 15 working days.</p>
-          </div>
-        </details>
+          <details>
+            <summary>3. Donation, Tax Exemption &amp; Refund Policy</summary>
+            <div class="policy-body">
+              <p><strong>Domestic Contributions Only:</strong> In compliance with the Foreign Contribution (Regulation) Act (FCRA), the Society currently accepts contributions solely in Indian Rupees (INR) from Indian citizens and domestic entities.</p>
+              <p><strong>Receipts &amp; 80G Eligibility:</strong> Official receipts are issued for all verified contributions. Tax deduction benefits under Section 80G apply strictly upon grant and validity of 80G approval from the Income Tax Department and submission of valid Donor PAN.</p>
+              <p><strong>Refund / Cancellation:</strong> Donations once made are generally non-refundable. However, in case of an erroneous duplicate transaction or technical error, donors may write to our official email within <strong>7 working days</strong> with transaction proof for review and refund within 15 working days.</p>
+            </div>
+          </details>
 
-        <details>
-          <summary>4. Grievance Redressal Mechanism (IT Rules, 2021)</summary>
-          <div class="policy-body">
-            <p>Any parent, donor, student, or member of the public with a complaint regarding school operations, data privacy, or society governance may contact our designated Grievance Officer:</p>
-            <p>
-              <strong>Grievance Officer:</strong> <span data-env="GRIEVANCE_OFFICER_NAME">Pending</span><br />
-              <strong>Email:</strong> <span data-env="OFFICIAL_EMAIL">Pending</span><br />
-              <strong>Phone:</strong> <span data-env="OFFICIAL_PHONE">Pending</span><br />
-              <strong>Resolution Timeline:</strong> Acknowledgement within 48 hours; resolution within 30 days of receipt.
-            </p>
-          </div>
-        </details>
+          <details>
+            <summary>4. Grievance Redressal Mechanism (IT Rules, 2021)</summary>
+            <div class="policy-body">
+              <p>Any parent, donor, student, or member of the public with a complaint regarding school operations, data privacy, or society governance may contact our designated Grievance Officer:</p>
+              <p>
+                <strong>Grievance Officer:</strong> <span data-env="GRIEVANCE_OFFICER_NAME">Pending</span><br />
+                <strong>Email:</strong> <span data-env="OFFICIAL_EMAIL">Pending</span><br />
+                <strong>Phone:</strong> <span data-env="OFFICIAL_PHONE">Pending</span><br />
+                <strong>Resolution Timeline:</strong> Acknowledgement within 48 hours; resolution within 30 days of receipt.
+              </p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
     <!-- Contact -->
     <section id="contact">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Get In Touch</span>
           <h2>Registered Office &amp; Support Details</h2>
         </div>
 
         <div class="grid-2">
-          <div class="card">
+          <div class="card reveal">
             <h3>Registered Office &amp; School Address</h3>
             <p><strong data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</strong><br />
             Operating: <span data-env="SCHOOL_NAME">Wisdom Valley School</span><br />
             <span data-env="SCHOOL_ADDRESS">Village Simrai, Madhya Pradesh</span></p>
-            <ul style="margin-top: 14px;">
+            <ul>
               <li><strong>Official Email:</strong> <span data-env="OFFICIAL_EMAIL">Pending</span></li>
               <li><strong>Office / Admissions Phone:</strong> <span data-env="OFFICIAL_PHONE">Pending</span></li>
               <li><strong>Office Hours:</strong> <span data-env="OFFICE_HOURS">Monday – Saturday, 9:00 AM – 4:00 PM IST</span></li>
             </ul>
           </div>
 
-          <div class="card">
+          <div class="card reveal">
             <h3>Support Our School (Domestic INR Only)</h3>
-            <p>All contributions go directly toward classroom resources, learning kits, and scholarships for students in Village Simrai.</p>
-            <ul style="margin-top: 12px;">
-              <li><strong>Account Name:</strong> <span data-env="BANK_ACCOUNT_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</span></li>
-              <li><strong>Bank Name &amp; Branch:</strong> <span data-env="BANK_NAME_BRANCH">Pending</span></li>
-              <li><strong>Account Number:</strong> <span data-env="BANK_ACCOUNT_NO">Pending</span></li>
-              <li><strong>IFSC Code:</strong> <span data-env="BANK_IFSC">Pending</span></li>
-              <li><strong>Official UPI ID:</strong> <span data-env="OFFICIAL_UPI_ID">Pending</span></li>
-            </ul>
-            <p style="margin-top: 10px; font-size: 0.85rem;">
-              <em>Note: Never transfer donations to personal bank accounts. After donating, email your transaction UTR, Name, Address, and PAN to receive an official receipt.</em>
+            <p>Contributions directly fund classroom resources, learning kits, and student scholarships in Village Simrai.</p>
+
+            <div class="bank-item">
+              <div><small style="color: var(--muted); display:block;">Account Name</small><strong data-env="BANK_ACCOUNT_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</strong></div>
+            </div>
+            <div class="bank-item">
+              <div><small style="color: var(--muted); display:block;">Bank &amp; Branch</small><span data-env="BANK_NAME_BRANCH">Pending</span></div>
+            </div>
+            <div class="bank-item">
+              <div><small style="color: var(--muted); display:block;">Account Number</small><span class="mono" id="bankAccVal" data-env="BANK_ACCOUNT_NO">Pending</span></div>
+              <button class="copy-btn copy-btn-light" type="button" data-copy-target="bankAccVal">Copy</button>
+            </div>
+            <div class="bank-item">
+              <div><small style="color: var(--muted); display:block;">IFSC Code</small><span class="mono" id="ifscVal" data-env="BANK_IFSC">Pending</span></div>
+              <button class="copy-btn copy-btn-light" type="button" data-copy-target="ifscVal">Copy</button>
+            </div>
+            <div class="bank-item">
+              <div><small style="color: var(--muted); display:block;">Official UPI ID</small><span class="mono" id="upiVal" data-env="OFFICIAL_UPI_ID">Pending</span></div>
+              <button class="copy-btn copy-btn-light" type="button" data-copy-target="upiVal">Copy</button>
+            </div>
+
+            <p style="margin-top: 12px; font-size: 0.82rem;">
+              <em>Never transfer donations to personal bank accounts. After donating, email your transaction UTR, Name, Address, and PAN for an official receipt.</em>
             </p>
           </div>
         </div>
@@ -792,8 +1215,8 @@
         <div>
           <h4 data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</h4>
           <p>A non-profit welfare society registered in Madhya Pradesh, India, dedicated to accessible education and community upliftment.</p>
-          <p style="margin-top: 10px;">
-            <strong>PAN:</strong> <span data-env="SOCIETY_PAN">ADCAS7450E</span> &nbsp;|&nbsp; <strong>Incorporated:</strong> <span data-env="INCORPORATION_DATE">13/10/2026</span>
+          <p style="margin-top: 12px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--gold-bright);">
+            PAN: <span data-env="SOCIETY_PAN">ADCAS7450E</span> &nbsp;|&nbsp; EST: <span data-env="INCORPORATION_DATE">13/10/2026</span>
           </p>
         </div>
 
@@ -811,21 +1234,33 @@
         <div>
           <h4>Regulatory Portals</h4>
           <ul>
-            <li><a href="https://ngodarpan.gov.in/" target="_blank" rel="noopener">NITI Aayog NGO Darpan</a></li>
-            <li><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax Dept. of India</a></li>
-            <li><a href="https://fcraonline.nic.in/" target="_blank" rel="noopener">MHA FCRA Portal</a></li>
+            <li><a href="https://ngodarpan.gov.in/" target="_blank" rel="noopener">NITI Aayog NGO Darpan ↗</a></li>
+            <li><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax Dept. of India ↗</a></li>
+            <li><a href="https://fcraonline.nic.in/" target="_blank" rel="noopener">MHA FCRA Portal ↗</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div>&copy; <span id="year"></span> <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span>. All rights reserved.</div>
-        <div>Last Updated: <span data-env="LAST_UPDATED">December 2026</span> | Hosted on GitHub Pages</div>
+        <div>Last Updated: <span data-env="LAST_UPDATED">December 2026</span> • Hosted on GitHub Pages</div>
       </div>
     </div>
   </footer>
 
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
   <script>
+    // Scroll Progress & Sticky Header Shadow
+    const progressEl = document.getElementById('scrollProgress');
+    const headerEl = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : '0%';
+      headerEl.classList.toggle('scrolled', scrollTop > 12);
+    }, { passive: true });
+
     // Mobile Menu Toggle
     const menuToggle = document.getElementById('menuToggle');
     const primaryNav = document.getElementById('primaryNav');
@@ -833,6 +1268,12 @@
       const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
       menuToggle.setAttribute('aria-expanded', String(!expanded));
       primaryNav.classList.toggle('open');
+    });
+    primaryNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        primaryNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
     });
 
     // School Disclosure Tabs
@@ -848,10 +1289,55 @@
       });
     });
 
+    // Scroll Reveal Animations
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // Active Nav Highlight on Scroll
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(sec => navObs.observe(sec));
+
+    // Copy to Clipboard + Toast
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+    document.querySelectorAll('[data-copy-target]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          showToast(`Copied: ${target.textContent.trim()}`);
+        } catch {
+          showToast('Copy failed — please copy manually');
+        }
+      });
+    });
+
     // Dynamic Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Parse site.env (standard KEY=VALUE format)
+    // Parse & Load site.env
     function parseEnv(text) {
       const env = {};
       text.split(/\r?\n/).forEach(line => {
@@ -869,14 +1355,12 @@
       return env;
     }
 
-    // Load site.env and hydrate DOM
     async function loadSiteEnv() {
       try {
         const res = await fetch('./site.env?v=' + Date.now());
         if (!res.ok) throw new Error('Could not load site.env');
         const env = parseEnv(await res.text());
 
-        // Populate text fields
         document.querySelectorAll('[data-env]').forEach(el => {
           const key = el.getAttribute('data-env');
           if (env[key] !== undefined && env[key] !== '') {
@@ -888,18 +1372,16 @@
           }
         });
 
-        // Populate document links
         document.querySelectorAll('[data-env-href]').forEach(el => {
           const key = el.getAttribute('data-env-href');
           if (env[key]) el.setAttribute('href', env[key]);
         });
 
-        // Update browser tab title
         if (env.SOCIETY_DISPLAY_NAME) {
           document.title = `${env.SOCIETY_DISPLAY_NAME} | Official Website`;
         }
       } catch (err) {
-        console.warn('site.env not loaded (if testing locally, run a local HTTP server like `python3 -m http.server`):', err);
+        console.warn('site.env not loaded:', err);
       }
     }
 
