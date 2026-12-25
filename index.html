@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Symphony Simrai Welfare Society | Official Website</title>
+  <meta name="description" content="Official website of Symphony Simrai Welfare Society (PAN: ADCAS7450E), a registered non-profit welfare society operating Wisdom Valley School in Village Simrai, Madhya Pradesh." />
+  <style>
+    :root {
+      --navy: #0f2557;
+      --royal: #1a3c87;
+      --gold: #c9972b;
+      --gold-light: #f8efd9;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #dce3ee;
+      --bg: #f6f8fc;
+      --white: #ffffff;
+      --radius: 10px;
+      --shadow: 0 6px 20px rgba(15, 37, 87, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: var(--slate);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 8px 14px;
+      font-weight: 700;
+      z-index: 1000;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+
+    .top-bar {
+      background: #091738;
+      color: #dbe6ff;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .top-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+    .top-bar strong { color: #f6d57a; }
+
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 2px 10px rgba(15, 37, 87, 0.07);
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand-text h1 { font-size: 1.05rem; line-height: 1.2; letter-spacing: 0.2px; }
+    .brand-text span { font-size: 0.78rem; color: var(--muted); display: block; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a:focus { color: var(--gold); }
+    .btn-nav {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--navy);
+    }
+    .btn-nav:hover { background: var(--royal); }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+      color: var(--white);
+      padding: 68px 0 60px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(201, 151, 43, 0.2);
+      border: 1px solid var(--gold);
+      color: #f9df97;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h2 { font-size: 2.2rem; line-height: 1.22; margin-bottom: 14px; }
+    .hero p { color: #e2eafc; font-size: 1.03rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-gold { background: var(--gold); color: #091738; }
+    .btn-gold:hover { background: #ddb048; }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid #c7d6f7;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-card h3 {
+      color: #f9df97;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .hero-card dl { display: grid; grid-template-columns: 1fr; gap: 10px; font-size: 0.92rem; }
+    .hero-card dt { color: #b9ccf5; font-size: 0.8rem; }
+    .hero-card dd { font-weight: 700; color: var(--white); margin-bottom: 4px; }
+
+    section { padding: 56px 0; }
+    section.alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 28px; }
+    .section-head .eyebrow {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .section-head h2 { color: var(--navy); font-size: 1.75rem; margin-top: 4px; }
+    .section-head p { color: var(--muted); max-width: 760px; margin-top: 6px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    section.alt .card { background: var(--bg); box-shadow: none; }
+    .card h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 10px; }
+    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--navy); color: var(--white); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .status-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--gold-light);
+      color: #7c5808;
+      border: 1px solid #e7c97a;
+    }
+    .status-active {
+      background: #e6eefc;
+      color: var(--navy);
+      border: 1px solid #b6cbf5;
+    }
+    .doc-link { color: var(--royal); font-weight: 600; text-decoration: underline; }
+
+    .notice {
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 6px;
+      margin-top: 18px;
+      font-size: 0.92rem;
+      color: #4a3504;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    summary {
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: "+"; font-size: 1.2rem; color: var(--gold); }
+    details[open] summary::after { content: "−"; }
+    details .policy-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    details .policy-body p { margin-bottom: 10px; }
+
+    footer { background: #091738; color: #cbd8f5; padding: 44px 0 24px; font-size: 0.9rem; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    footer h4 { color: #f9df97; margin-bottom: 12px; font-size: 1rem; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 7px; }
+    footer a { color: #dbe6ff; text-decoration: none; }
+    footer a:hover { color: var(--gold); text-decoration: underline; }
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #9bb1df;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2, .footer-grid { grid-template-columns: 1fr; }
+      .menu-toggle { display: block; }
+      nav { display: none; width: 100%; padding-top: 12px; border-top: 1px solid var(--border); }
+      nav.open { display: block; }
+      .nav-wrap { flex-wrap: wrap; }
+      nav ul { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .hero h2 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Statutory Identification Strip -->
+  <div class="top-bar" role="region" aria-label="Statutory Identification">
+    <div class="container">
+      <div><strong data-env="SOCIETY_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</strong> | Registered Non-Profit Welfare Society (India)</div>
+      <div>PAN: <strong data-env="SOCIETY_PAN">ADCAS7450E</strong> &nbsp;|&nbsp; Incorporated: <strong data-env="INCORPORATION_DATE">13/10/2026</strong></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand" aria-label="Home">
+        <div class="brand-emblem" aria-hidden="true">SS</div>
+        <div class="brand-text">
+          <h1 data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</h1>
+          <span data-env="SOCIETY_TAGLINE">Education &amp; Community Welfare • Village Simrai, M.P.</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle Menu">☰</button>
+
+      <nav id="primaryNav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#school">Our School</a></li>
+          <li><a href="#disclosure">School Disclosure</a></li>
+          <li><a href="#compliance">Compliance &amp; Financials</a></li>
+          <li><a href="#governance">Governing Body</a></li>
+          <li><a href="#policies">Policies</a></li>
+          <li><a href="#contact" class="btn-nav">Contact / Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Non-Profit Educational &amp; Welfare Initiative</span>
+          <h2>Empowering Children Through Accessible, Quality Education in Simrai</h2>
+          <p>
+            <strong data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</strong> is a registered Indian non-profit welfare society dedicated to foundational schooling, rural educational upliftment, and community welfare, operating <strong data-env="SCHOOL_NAME">Wisdom Valley School</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#disclosure" class="btn btn-gold">Mandatory Public Disclosure</a>
+            <a href="#compliance" class="btn btn-outline">Statutory &amp; PAN Details</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Verified Entity Summary">
+          <h3>Official Entity Snapshot</h3>
+          <dl>
+            <div>
+              <dt>Registered Name (as per PAN)</dt>
+              <dd data-env="SOCIETY_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</dd>
+            </div>
+            <div>
+              <dt>Permanent Account Number (PAN)</dt>
+              <dd data-env="SOCIETY_PAN">ADCAS7450E</dd>
+            </div>
+            <div>
+              <dt>Date of Incorporation / Formation</dt>
+              <dd data-env="INCORPORATION_DATE">13/10/2026</dd>
+            </div>
+            <div>
+              <dt>Primary Institution Operated</dt>
+              <dd data-env="SCHOOL_NAME">Wisdom Valley School</dd>
+            </div>
+            <div>
+              <dt>Foreign Contribution (FCRA) Status</dt>
+              <dd data-env="FCRA_STATUS_SHORT">Domestic Indian Funds Only (Not FCRA Registered)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Who We Are</span>
+          <h2>Mission, Vision &amp; Core Objectives</h2>
+          <p>
+            Established on <span data-env="INCORPORATION_DATE">13/10/2026</span>, <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> operates on a strictly non-profit basis. All surplus funds are reinvested exclusively into school infrastructure, teacher development, student scholarships, and community welfare programs.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Foundational Education</h3>
+            <p>Delivering structured English-medium early childhood and primary education in Village Simrai with focus on literacy, numeracy, and holistic child development.</p>
+          </article>
+          <article class="card">
+            <h3>Inclusive Access (RTE Aligned)</h3>
+            <p>Ensuring equitable learning opportunities without discrimination on grounds of religion, caste, gender, or economic background, aligned with the Right to Education Act, 2009.</p>
+          </article>
+          <article class="card">
+            <h3>Public Accountability</h3>
+            <p>Maintaining full statutory compliance, transparent fee disclosures, audited financial statements, and ethical governance under Indian society and tax laws.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- School -->
+    <section id="school" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Educational Institution</span>
+          <h2 data-env="SCHOOL_NAME">Wisdom Valley School</h2>
+          <p>Managed and operated directly by <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span>.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Academic Programs</h3>
+            <ul>
+              <li><strong>Pre-Primary Wing:</strong> Playgroup, Nursery, LKG, and UKG with activity-based learning.</li>
+              <li><strong>Medium of Instruction:</strong> English Medium with strong Hindi and foundational mathematics support.</li>
+              <li><strong>Student Safety:</strong> Safe campus, clean drinking water, sanitation facilities, and child protection protocols.</li>
+              <li><strong>Parent Engagement:</strong> Regular Parent-Teacher Meetings (PTM) and transparent academic progress reporting.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Admissions &amp; Campus Information</h3>
+            <ul>
+              <li><strong>Location:</strong> <span data-env="SCHOOL_ADDRESS">Village Simrai, Madhya Pradesh</span></li>
+              <li><strong>Academic Session:</strong> <span data-env="SCHOOL_SESSION">April to March</span></li>
+              <li><strong>School Timings:</strong> <span data-env="SCHOOL_TIMINGS">8:30 AM – 1:30 PM</span></li>
+              <li><strong>UDISE+ School Code:</strong> <span data-env="SCHOOL_UDISE_CODE">Pending</span></li>
+              <li><strong>Admissions Helpline:</strong> <span data-env="OFFICIAL_PHONE">Loading...</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mandatory Public Disclosure -->
+    <section id="disclosure">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">School Regulatory Compliance</span>
+          <h2>Mandatory Public Disclosure (School)</h2>
+          <p>
+            Published in accordance with Indian Education Department, RTE Act 2009, and Board Public Disclosure norms.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="School Disclosure Categories">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-general">A. General Info</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-docs">B. Documents &amp; Certificates</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-academics">C. Academics &amp; Committees</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-infra">D. Staff &amp; Infrastructure</button>
+        </div>
+
+        <!-- Tab A -->
+        <div id="tab-general" class="tab-panel active" role="tabpanel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>S.No.</th><th>Information</th><th>Details</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Name of the School</td><td data-env="SCHOOL_NAME">Wisdom Valley School</td></tr>
+                <tr><td>2</td><td>Operating Society / Trust</td><td><span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> (PAN: <span data-env="SOCIETY_PAN">ADCAS7450E</span>)</td></tr>
+                <tr><td>3</td><td>State Recognition / Affiliation No.</td><td data-env="SCHOOL_RECOGNITION_NO">Applied</td></tr>
+                <tr><td>4</td><td>UDISE+ / School Code</td><td data-env="SCHOOL_UDISE_CODE">Pending</td></tr>
+                <tr><td>5</td><td>Complete Address with PIN Code</td><td data-env="SCHOOL_ADDRESS">Village Simrai, Madhya Pradesh</td></tr>
+                <tr><td>6</td><td>Principal / Head Name &amp; Qualification</td><td data-env="PRINCIPAL_NAME">Pending</td></tr>
+                <tr><td>7</td><td>Official School Email ID</td><td data-env="OFFICIAL_EMAIL">Pending</td></tr>
+                <tr><td>8</td><td>Official Contact Number</td><td data-env="OFFICIAL_PHONE">Pending</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab B -->
+        <div id="tab-docs" class="tab-panel" role="tabpanel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>S.No.</th><th>Mandatory Document / Certificate</th><th>Status / Link</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Society Registration Certificate &amp; Memorandum of Association (MOA)</td><td><a class="doc-link" data-env-href="DOC_SOCIETY_REG" href="docs/society-registration.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>2</td><td>Recognition Certificate under RTE Act, 2009 (if applicable)</td><td><a class="doc-link" data-env-href="DOC_RTE_RECOGNITION" href="docs/rte-recognition.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>3</td><td>No Objection Certificate (NOC) issued by State Govt. (if applicable)</td><td><a class="doc-link" data-env-href="DOC_STATE_NOC" href="docs/state-noc.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>4</td><td>Valid Building Safety Certificate (NBC Norms)</td><td><a class="doc-link" data-env-href="DOC_BUILDING_SAFETY" href="docs/building-safety.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>5</td><td>Valid Fire Safety Certificate</td><td><a class="doc-link" data-env-href="DOC_FIRE_SAFETY" href="docs/fire-safety.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>6</td><td>Valid Safe Drinking Water &amp; Sanitary Condition Certificate</td><td><a class="doc-link" data-env-href="DOC_WATER_SANITATION" href="docs/water-sanitation.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab C -->
+        <div id="tab-academics" class="tab-panel" role="tabpanel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>S.No.</th><th>Academic / Governance Document</th><th>Status / Link</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Fee Structure of the School (Current Session)</td><td><a class="doc-link" data-env-href="DOC_FEE_STRUCTURE" href="docs/fee-structure.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>2</td><td>Annual Academic Calendar</td><td><a class="doc-link" data-env-href="DOC_ACADEMIC_CALENDAR" href="docs/academic-calendar.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>3</td><td>List of School Management Committee (SMC) Members</td><td><a class="doc-link" data-env-href="DOC_SMC_LIST" href="docs/smc-list.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>4</td><td>List of Parents-Teachers Association (PTA) Members</td><td><a class="doc-link" data-env-href="DOC_PTA_LIST" href="docs/pta-list.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+                <tr><td>5</td><td>Admission Policy &amp; Age Criteria</td><td><a class="doc-link" data-env-href="DOC_ADMISSION_POLICY" href="docs/admission-policy.pdf" target="_blank" rel="noopener">View PDF</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab D -->
+        <div id="tab-infra" class="tab-panel" role="tabpanel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>S.No.</th><th>Infrastructure / Staff Metric</th><th>Details</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Total Campus Area (in Sq. Metres)</td><td data-env="CAMPUS_AREA_SQM">Pending</td></tr>
+                <tr><td>2</td><td>Number &amp; Size of Classrooms</td><td data-env="CLASSROOMS_INFO">Pending</td></tr>
+                <tr><td>3</td><td>Drinking Water &amp; Separate Girls / Boys Toilets</td><td>Yes — Separate functional toilets &amp; clean drinking water</td></tr>
+                <tr><td>4</td><td>Teaching Staff (Principal, NTT, PRT)</td><td data-env="TEACHING_STAFF_INFO">Pending</td></tr>
+                <tr><td>5</td><td>First-Aid &amp; Safety Provisions</td><td>Available on campus</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statutory Compliance -->
+    <section id="compliance" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Government of India Compliance</span>
+          <h2>Legal Registration, Tax &amp; Financial Transparency</h2>
+          <p>
+            Public statutory disclosures required for Indian non-profit societies under the Societies Registration Act, Income Tax Act, NITI Aayog NGO Darpan, and Ministry of Home Affairs (FCRA) guidelines.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Statutory Parameter</th>
+                <th>Details / Registration Number</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Legal Entity Name</strong></td>
+                <td data-env="SOCIETY_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</td>
+                <td><span class="status-tag status-active">Verified (PAN)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Legal Structure</strong></td>
+                <td>Registered Welfare Society (<span data-env="SOCIETY_REG_ACT">Madhya Pradesh Society Registrikaran Adhiniyam, 1973</span>)</td>
+                <td><span class="status-tag status-active">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>Permanent Account Number (PAN)</strong></td>
+                <td><strong data-env="SOCIETY_PAN">ADCAS7450E</strong> (Issued by Income Tax Dept., Govt. of India)</td>
+                <td><span class="status-tag status-active">Verified</span></td>
+              </tr>
+              <tr>
+                <td><strong>Date of Incorporation / Formation</strong></td>
+                <td data-env="INCORPORATION_DATE">13/10/2026</td>
+                <td><span class="status-tag status-active">Verified</span></td>
+              </tr>
+              <tr>
+                <td><strong>Society Registration Number</strong></td>
+                <td data-env="SOCIETY_REG_NO">Pending</td>
+                <td><span class="status-tag" data-env="SOCIETY_REG_STATUS" data-status-badge="true">Update Required</span></td>
+              </tr>
+              <tr>
+                <td><strong>NITI Aayog NGO Darpan Unique ID</strong></td>
+                <td data-env="DARPAN_ID">Pending</td>
+                <td><span class="status-tag" data-env="DARPAN_STATUS" data-status-badge="true">Update / Apply</span></td>
+              </tr>
+              <tr>
+                <td><strong>Income Tax 12A / 12AB Registration</strong></td>
+                <td data-env="REG_12AB">Pending</td>
+                <td><span class="status-tag" data-env="REG_12AB_STATUS" data-status-badge="true">Update / Apply</span></td>
+              </tr>
+              <tr>
+                <td><strong>Income Tax 80G Tax Exemption</strong></td>
+                <td data-env="REG_80G">Pending</td>
+                <td><span class="status-tag" data-env="REG_80G_STATUS" data-status-badge="true">Update / Apply</span></td>
+              </tr>
+              <tr>
+                <td><strong>MCA CSR-1 Registration</strong></td>
+                <td data-env="CSR1_NO">Not Applicable</td>
+                <td><span class="status-tag" data-env="CSR1_STATUS" data-status-badge="true">Optional</span></td>
+              </tr>
+              <tr>
+                <td><strong>FCRA Registration (MHA)</strong></td>
+                <td data-env="FCRA_DECLARATION">Not Registered under FCRA. Domestic Indian contributions only.</td>
+                <td><span class="status-tag status-active">Declared</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>Financial Audit &amp; Annual Reports (FY 2026–27 onwards):</strong> <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> was incorporated on <strong data-env="INCORPORATION_DATE">13/10/2026</strong>. The Society's first Audited Balance Sheet, Income &amp; Expenditure Statement, Receipt &amp; Payment Account, and Annual Activity Report for Financial Year 2026–27 will be published here upon completion of the statutory audit by a Chartered Accountant.
+        </div>
+      </div>
+    </section>
+
+    <!-- Governing Body -->
+    <section id="governance">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Leadership &amp; Accountability</span>
+          <h2>Governing Body / Managing Committee</h2>
+          <p>
+            List of office bearers as recorded with the Registrar of Societies. No governing body member receives any profit distribution from the society's funds.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>S.No.</th><th>Name</th><th>Designation</th><th>Role / Responsibility</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td data-env="GOV_1_NAME">Pending</td><td data-env="GOV_1_DESIGNATION">President</td><td data-env="GOV_1_ROLE">Overall Governance</td></tr>
+              <tr><td>2</td><td data-env="GOV_2_NAME">Pending</td><td data-env="GOV_2_DESIGNATION">Secretary</td><td data-env="GOV_2_ROLE">Administration</td></tr>
+              <tr><td>3</td><td data-env="GOV_3_NAME">Pending</td><td data-env="GOV_3_DESIGNATION">Treasurer</td><td data-env="GOV_3_ROLE">Accounts &amp; Audit</td></tr>
+              <tr><td>4</td><td data-env="GOV_4_NAME">Pending</td><td data-env="GOV_4_DESIGNATION">Executive Member</td><td data-env="GOV_4_ROLE">Community Outreach</td></tr>
+              <tr><td>5</td><td data-env="GOV_5_NAME">Pending</td><td data-env="GOV_5_DESIGNATION">Executive Member</td><td data-env="GOV_5_ROLE">Academic Quality</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policies -->
+    <section id="policies" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Legal &amp; Safeguarding Policies</span>
+          <h2>Privacy, Child Protection, Donation &amp; Grievance Policies</h2>
+          <p>Click any policy below to read the full disclosure compliant with Indian IT Rules and the Digital Personal Data Protection (DPDP) Act, 2023.</p>
+        </div>
+
+        <details open>
+          <summary>1. Privacy Policy (DPDP Act, 2023 Compliant)</summary>
+          <div class="policy-body">
+            <p><strong>Data Collection &amp; Purpose:</strong> <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> collects personal information (such as parent/student admission details or donor KYC details like Name, Address, Phone, Email, and PAN) strictly for school administration, statutory reporting (such as Income Tax Form 10BD, when applicable), and communication requested by you.</p>
+            <p><strong>Consent &amp; Rights:</strong> Personal data is processed only with your explicit consent or to comply with Indian law. You have the right to request access, correction, or erasure of your personal data (subject to statutory retention requirements) by writing to our Grievance Officer.</p>
+            <p><strong>No Third-Party Sale:</strong> We never sell, rent, or trade donor, parent, or student data to any third party. This static GitHub Pages website does not use invasive third-party advertising trackers or cookies.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>2. Child Protection &amp; Photography Consent Policy</summary>
+          <div class="policy-body">
+            <p><span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span> maintains a zero-tolerance policy toward child abuse, corporal punishment, or discrimination. Photographs or videos of students are never published online or in promotional material without prior written consent from parents or legal guardians.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>3. Donation, Tax Exemption &amp; Refund Policy</summary>
+          <div class="policy-body">
+            <p><strong>Domestic Contributions Only:</strong> In compliance with the Foreign Contribution (Regulation) Act (FCRA), the Society currently accepts contributions solely in Indian Rupees (INR) from Indian citizens and domestic entities.</p>
+            <p><strong>Receipts &amp; 80G Eligibility:</strong> Official receipts are issued for all verified contributions. Tax deduction benefits under Section 80G apply strictly upon grant and validity of 80G approval from the Income Tax Department and submission of valid Donor PAN.</p>
+            <p><strong>Refund / Cancellation:</strong> Donations once made are generally non-refundable. However, in case of an erroneous duplicate transaction or technical error, donors may write to our official email within <strong>7 working days</strong> with transaction proof for review and refund within 15 working days.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>4. Grievance Redressal Mechanism (IT Rules, 2021)</summary>
+          <div class="policy-body">
+            <p>Any parent, donor, student, or member of the public with a complaint regarding school operations, data privacy, or society governance may contact our designated Grievance Officer:</p>
+            <p>
+              <strong>Grievance Officer:</strong> <span data-env="GRIEVANCE_OFFICER_NAME">Pending</span><br />
+              <strong>Email:</strong> <span data-env="OFFICIAL_EMAIL">Pending</span><br />
+              <strong>Phone:</strong> <span data-env="OFFICIAL_PHONE">Pending</span><br />
+              <strong>Resolution Timeline:</strong> Acknowledgement within 48 hours; resolution within 30 days of receipt.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Registered Office &amp; Support Details</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Registered Office &amp; School Address</h3>
+            <p><strong data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</strong><br />
+            Operating: <span data-env="SCHOOL_NAME">Wisdom Valley School</span><br />
+            <span data-env="SCHOOL_ADDRESS">Village Simrai, Madhya Pradesh</span></p>
+            <ul style="margin-top: 14px;">
+              <li><strong>Official Email:</strong> <span data-env="OFFICIAL_EMAIL">Pending</span></li>
+              <li><strong>Office / Admissions Phone:</strong> <span data-env="OFFICIAL_PHONE">Pending</span></li>
+              <li><strong>Office Hours:</strong> <span data-env="OFFICE_HOURS">Monday – Saturday, 9:00 AM – 4:00 PM IST</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Support Our School (Domestic INR Only)</h3>
+            <p>All contributions go directly toward classroom resources, learning kits, and scholarships for students in Village Simrai.</p>
+            <ul style="margin-top: 12px;">
+              <li><strong>Account Name:</strong> <span data-env="BANK_ACCOUNT_NAME">SYMPHONY SIMRAI WELFARE SOCIETY</span></li>
+              <li><strong>Bank Name &amp; Branch:</strong> <span data-env="BANK_NAME_BRANCH">Pending</span></li>
+              <li><strong>Account Number:</strong> <span data-env="BANK_ACCOUNT_NO">Pending</span></li>
+              <li><strong>IFSC Code:</strong> <span data-env="BANK_IFSC">Pending</span></li>
+              <li><strong>Official UPI ID:</strong> <span data-env="OFFICIAL_UPI_ID">Pending</span></li>
+            </ul>
+            <p style="margin-top: 10px; font-size: 0.85rem;">
+              <em>Note: Never transfer donations to personal bank accounts. After donating, email your transaction UTR, Name, Address, and PAN to receive an official receipt.</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</h4>
+          <p>A non-profit welfare society registered in Madhya Pradesh, India, dedicated to accessible education and community upliftment.</p>
+          <p style="margin-top: 10px;">
+            <strong>PAN:</strong> <span data-env="SOCIETY_PAN">ADCAS7450E</span> &nbsp;|&nbsp; <strong>Incorporated:</strong> <span data-env="INCORPORATION_DATE">13/10/2026</span>
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About the Society</a></li>
+            <li><a href="#school" data-env="SCHOOL_NAME">Wisdom Valley School</a></li>
+            <li><a href="#disclosure">School Public Disclosure</a></li>
+            <li><a href="#compliance">Statutory Compliance</a></li>
+            <li><a href="#policies">Privacy &amp; Legal Policies</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Regulatory Portals</h4>
+          <ul>
+            <li><a href="https://ngodarpan.gov.in/" target="_blank" rel="noopener">NITI Aayog NGO Darpan</a></li>
+            <li><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax Dept. of India</a></li>
+            <li><a href="https://fcraonline.nic.in/" target="_blank" rel="noopener">MHA FCRA Portal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="year"></span> <span data-env="SOCIETY_DISPLAY_NAME">Symphony Simrai Welfare Society</span>. All rights reserved.</div>
+        <div>Last Updated: <span data-env="LAST_UPDATED">December 2026</span> | Hosted on GitHub Pages</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      primaryNav.classList.toggle('open');
+    });
+
+    // School Disclosure Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Dynamic Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Parse site.env (standard KEY=VALUE format)
+    function parseEnv(text) {
+      const env = {};
+      text.split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) return;
+        const eqIdx = trimmed.indexOf('=');
+        if (eqIdx === -1) return;
+        const key = trimmed.slice(0, eqIdx).trim();
+        let val = trimmed.slice(eqIdx + 1).trim();
+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+          val = val.slice(1, -1);
+        }
+        env[key] = val;
+      });
+      return env;
+    }
+
+    // Load site.env and hydrate DOM
+    async function loadSiteEnv() {
+      try {
+        const res = await fetch('./site.env?v=' + Date.now());
+        if (!res.ok) throw new Error('Could not load site.env');
+        const env = parseEnv(await res.text());
+
+        // Populate text fields
+        document.querySelectorAll('[data-env]').forEach(el => {
+          const key = el.getAttribute('data-env');
+          if (env[key] !== undefined && env[key] !== '') {
+            el.textContent = env[key];
+            if (el.dataset.statusBadge === 'true') {
+              const positive = /verified|active|approved|declared|registered/i.test(env[key]);
+              el.classList.toggle('status-active', positive);
+            }
+          }
+        });
+
+        // Populate document links
+        document.querySelectorAll('[data-env-href]').forEach(el => {
+          const key = el.getAttribute('data-env-href');
+          if (env[key]) el.setAttribute('href', env[key]);
+        });
+
+        // Update browser tab title
+        if (env.SOCIETY_DISPLAY_NAME) {
+          document.title = `${env.SOCIETY_DISPLAY_NAME} | Official Website`;
+        }
+      } catch (err) {
+        console.warn('site.env not loaded (if testing locally, run a local HTTP server like `python3 -m http.server`):', err);
+      }
+    }
+
+    loadSiteEnv();
+  </script>
+</body>
+</html>
